@@ -29,7 +29,7 @@ export const fieldServiceProject: Project = {
   slug: 'field-service-erp-multitenant-saas',
   kind: 'client',
   featured: true,
-  order: 1,
+  order: 2,
   title: 'Field-Service ERP → Multi-tenant SaaS (Supabase + Stripe)',
   description: text(
     'Field-service ERP for a Dominican Republic repair company, later rebuilt as a multi-tenant SaaS. The ops app covers service orders, technician calendars, customer history and maps, a public booking form, quotes → invoices → payments as PDFs, inventory and payroll. For the SaaS I wrote the Supabase multi-tenant migration (tenants, RLS isolation, existing data moved in as tenant #1) and co-built Edge Functions for tenant sign-up, Stripe Checkout, Stripe webhooks, staff accounts and email notifications. Lead dev on v1 (53/57 commits); worked through the client\'s QA findings.',
@@ -210,7 +210,7 @@ export const frenchErpProject: Project = {
   slug: 'construction-erp-quote-pdf-import',
   kind: 'client',
   featured: true,
-  order: 4,
+  order: 5,
   title: 'AI Quote PDF Import & Modular ERP for Construction SMEs',
   description: text(
     'For a French software studio building modular ERPs for construction and trades SMEs, I implemented quote PDF import with OpenAI: upload a PDF, extract structured lines, match or semi-automatically create the customer, then review and validate. I also built CSV pipelines into purchase planning and timesheets, multi-quote projects, and shared UI components, and wired an OpenAI + Chroma orchestrator agent into an internal planner. Stack: NestJS, GraphQL, TypeORM, Nuxt 4, Nuxt UI, i18n EN/FR. #2 contributor on the quotes module (72 commits).',

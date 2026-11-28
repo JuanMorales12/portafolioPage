@@ -147,7 +147,29 @@ const CaseStudyDialog = ({ project, onClose }: CaseStudyDialogProps) => {
             </ul>
           </Section>
 
-          <div className="flex flex-col gap-3 border-t border-gray-200 pt-6 dark:border-gray-700 sm:flex-row sm:items-center">
+          <div className="flex flex-col gap-3 border-t border-gray-200 pt-6 dark:border-gray-700 sm:flex-row sm:flex-wrap sm:items-center">
+            {project.pageUrl && (
+              <a
+                href={project.pageUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center justify-center rounded-lg bg-primary-darker px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-darker focus-visible:ring-offset-2"
+              >
+                {t.portfolio.liveDemo}
+                <span className="sr-only"> ({t.cta.newTab})</span>
+              </a>
+            )}
+            {project.repoUrl && (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center justify-center rounded-lg border-2 border-secondary-darker px-5 py-2.5 text-sm font-semibold text-secondary-darker transition-colors hover:bg-secondary-darker hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-darker focus-visible:ring-offset-2 dark:border-secondary-light dark:text-secondary-light dark:hover:bg-secondary-light dark:hover:text-gray-950"
+              >
+                {t.portfolio.viewCode}
+                <span className="sr-only"> ({t.cta.newTab})</span>
+              </a>
+            )}
             <UpworkLink />
             <button
               type="button"

@@ -77,12 +77,38 @@ const CaseStudyCard = ({ project, index, onRead }: CaseStudyCardProps) => {
             ))}
           </ul>
 
-          <div className="pt-2">
+          <div className="flex flex-wrap gap-3 pt-2">
+            {project.pageUrl && (
+              <a
+                href={project.pageUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center rounded-lg bg-primary-darker px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-darker focus-visible:ring-offset-2"
+              >
+                {t.portfolio.liveDemo}
+                <span className="sr-only"> ({t.cta.newTab})</span>
+              </a>
+            )}
+            {project.repoUrl && (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center rounded-lg border-2 border-secondary-darker px-5 py-2.5 text-sm font-semibold text-secondary-darker transition-colors hover:bg-secondary-darker hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-darker focus-visible:ring-offset-2 dark:border-secondary-light dark:text-secondary-light dark:hover:bg-secondary-light dark:hover:text-gray-950"
+              >
+                {t.portfolio.viewCode}
+                <span className="sr-only"> ({t.cta.newTab})</span>
+              </a>
+            )}
             <button
               type="button"
               onClick={onRead}
               aria-haspopup="dialog"
-              className="min-h-11 rounded-lg bg-primary-darker px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-darker focus-visible:ring-offset-2 focus-visible:ring-offset-gray-50 dark:focus-visible:ring-offset-dark-lighter"
+              className={
+                project.pageUrl
+                  ? 'min-h-11 rounded-lg border-2 border-primary-darker px-5 py-2.5 text-sm font-semibold text-primary-darker transition-colors hover:bg-primary-darker hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-darker focus-visible:ring-offset-2 dark:border-primary-light dark:text-primary-light dark:hover:bg-primary-light dark:hover:text-gray-950'
+                  : 'min-h-11 rounded-lg bg-primary-darker px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-darker focus-visible:ring-offset-2 focus-visible:ring-offset-gray-50 dark:focus-visible:ring-offset-dark-lighter'
+              }
             >
               {t.portfolio.readCaseStudy}
             </button>

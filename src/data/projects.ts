@@ -18,17 +18,140 @@ import whatsappBookingChat from '@assets/image/case-studies/whatsapp-booking-age
 import whatsappBookingFallback from '@assets/image/case-studies/whatsapp-booking-agent-architecture.png'
 import opsAgentDiagram from '@assets/image/case-studies/claude-ops-agent-architecture.webp'
 import opsAgentDiagramFallback from '@assets/image/case-studies/claude-ops-agent-architecture.png'
+import obraflowInbox from '@assets/image/case-studies/obraflow/obraflow-field-inbox.webp'
+import obraflowInboxFallback from '@assets/image/case-studies/obraflow/obraflow-field-inbox.png'
 
 const text = (en: string, es: string): Localized => ({ en, es })
 
 export const projects: Project[] = [
+  {
+    id: 'obraflow',
+    slug: 'obraflow-ai-field-reporting',
+    kind: 'product',
+    featured: true,
+    order: 1,
+    title: 'ObraFlow — AI Field Reporting & Progress Certificates',
+    description: text(
+      'Site managers send voice notes or photos; an AI pipeline transcribes them (Groq Whisper), extracts progress by budget item with Zod-validated structured outputs (OpenRouter/DeepSeek with Gemini fallback), runs deterministic guardrails and drafts the daily log and progress certificate for one-click human approval with a SHA-256 audit trail. Bilingual EN/ES, multi-tenant Supabase schema with RLS, printable certificate, 12-case eval harness for accuracy, cost and latency, and a zero-cost public demo with a cached step-by-step AI trace.',
+      'El jefe de obra manda audios o fotos; un pipeline de IA transcribe (Groq Whisper), extrae el avance por rubro con salidas estructuradas validadas con Zod (OpenRouter/DeepSeek con fallback a Gemini), aplica guardrails deterministas y arma el parte diario y el certificado para aprobar con un clic, con auditoría SHA-256. Bilingüe ES/EN, Supabase multi-tenant con RLS, certificado imprimible, evals de precisión, costo y latencia, y demo pública sin costo con traza de IA paso a paso.',
+    ),
+    technologies: [
+      'Next.js',
+      'TypeScript',
+      'Supabase',
+      'PostgreSQL (RLS)',
+      'Tailwind',
+      'Zod',
+      'Groq Whisper',
+      'OpenRouter',
+      'Gemini',
+      'ElevenLabs',
+      'Vercel',
+    ],
+    image: obraflowInbox,
+    imageFallback: obraflowInboxFallback,
+    imageAlt: text(
+      'ObraFlow field inbox: a voice note from the site, structured progress extraction, and one-click human approval',
+      'Bandeja de obra de ObraFlow: un audio de la obra, extracción estructurada del avance y aprobación humana con un clic',
+    ),
+    pageUrl: 'https://obraflow-nine-beige.vercel.app',
+    repoUrl: 'https://github.com/JuanMorales12/obraflow',
+    metrics: text(
+      'Live bilingual demo · 0-token AI trace',
+      'Demo bilingüe en vivo · traza de IA a 0 tokens',
+    ),
+    caseStudy: {
+      hook: text(
+        'Turns voice notes and photos from the job site into structured progress updates, a daily log and a printable certificate — nothing is posted until a person approves it.',
+        'Convierte audios y fotos de la obra en avances estructurados, un parte diario y un certificado imprimible — nada se publica hasta que una persona lo aprueba.',
+      ),
+      clientContext: text(
+        'Juan\'s own applied-AI product for construction site managers who today report progress with WhatsApp voice notes and photos, and then rebuild the daily log and the progress certificate by hand.',
+        'Producto propio de IA aplicada de Juan para jefes de obra que hoy reportan el avance con audios y fotos por WhatsApp, y después arman a mano el parte diario y el certificado de avance.',
+      ),
+      problem: [
+        text(
+          'Field reports arrive as messy voice notes and photos, so the office spends time transcribing, classifying progress by budget item and typing it into spreadsheets.',
+          'Los reportes de obra llegan como audios y fotos desordenados, y la oficina pierde tiempo transcribiendo, clasificando el avance por rubro y pasándolo a planillas.',
+        ),
+        text(
+          'Deviations, material shortages and official certificates are easy to miss or delay when the source is unstructured audio.',
+          'Los desvíos, los faltantes de material y los certificados oficiales se atrasan o se pasan por alto cuando la fuente es un audio sin estructura.',
+        ),
+        text(
+          'A public demo that calls live models on every visit can burn API credits if recruiters and visitors try it freely.',
+          'Una demo pública que llama a modelos en vivo en cada visita puede gastar créditos de API si recruiters y visitantes la prueban libremente.',
+        ),
+      ],
+      role: text(
+        'Sole developer: product, architecture, bilingual UI, the AI pipeline, the eval harness and the production deploy.',
+        'Único desarrollador: producto, arquitectura, UI bilingüe, el pipeline de IA, el eval harness y el deploy en producción.',
+      ),
+      solution: [
+        text(
+          'AI pipeline:\nGroq Whisper transcription\nstructured extraction with Zod-validated outputs (OpenRouter/DeepSeek, with Gemini as fallback)\ndeterministic guardrails\na human-in-the-loop gate with a SHA-256 audit trail',
+          'Pipeline de IA:\ntranscripción con Groq Whisper\nextracción estructurada con salidas validadas con Zod (OpenRouter/DeepSeek, con Gemini como fallback)\nguardrails deterministas\nun gate de aprobación humana con auditoría SHA-256',
+        ),
+        text(
+          'Bilingual EN/ES Next.js app on Vercel, with a multi-tenant Supabase schema (PostgreSQL RLS), a printable progress certificate and a 12-case eval harness that tracks accuracy, cost and latency.',
+          'App bilingüe EN/ES en Next.js sobre Vercel, con un esquema multi-tenant en Supabase (PostgreSQL con RLS), un certificado de avance imprimible y un eval harness de 12 casos que mide precisión, costo y latencia.',
+        ),
+        text(
+          'Zero-cost public demo: real ElevenLabs voice notes in English and Spanish, plus a cached step-by-step AI trace with Re-run, so anyone can try the pipeline without spending tokens.',
+          'Demo pública sin costo: audios reales de ElevenLabs en español e inglés, más una traza de IA paso a paso en caché con Re-ejecutar, para que cualquiera pruebe el pipeline sin gastar tokens.',
+        ),
+      ],
+      stack: text(
+        'Next.js · TypeScript · Supabase · PostgreSQL (RLS) · Tailwind · Zod · Groq Whisper · OpenRouter · DeepSeek · Gemini · ElevenLabs · Vercel',
+        'Next.js · TypeScript · Supabase · PostgreSQL (RLS) · Tailwind · Zod · Groq Whisper · OpenRouter · DeepSeek · Gemini · ElevenLabs · Vercel',
+      ),
+      results: [
+        {
+          headline: text('Live bilingual demo', 'Demo bilingüe en vivo'),
+          detail: text(
+            'A public EN/ES demo with real voice notes, human-in-the-loop approval and a printable progress certificate.',
+            'Una demo pública en ES/EN con audios reales, aprobación humana y un certificado de avance imprimible.',
+          ),
+        },
+        {
+          headline: text('Cached AI trace at 0 tokens', 'Traza de IA en caché a 0 tokens'),
+          detail: text(
+            'Visitors can expand and re-run the real pipeline steps — transcription, Zod-validated extraction, guardrails and the HITL gate — without spending API credits.',
+            'Los visitantes pueden expandir y re-ejecutar los pasos reales del pipeline — transcripción, extracción validada con Zod, guardrails y el gate HITL — sin gastar créditos de API.',
+          ),
+        },
+        {
+          headline: text('12-case eval harness', 'Eval harness de 12 casos'),
+          detail: text(
+            'Tracks accuracy, cost and latency across representative field reports.',
+            'Mide precisión, costo y latencia sobre reportes de obra representativos.',
+          ),
+        },
+      ],
+      gallery: [
+        {
+          src: obraflowInbox,
+          alt: text(
+            'ObraFlow field inbox: a voice note from the site, structured progress extraction, and one-click human approval',
+            'Bandeja de obra de ObraFlow: un audio de la obra, extracción estructurada del avance y aprobación humana con un clic',
+          ),
+          caption: text(
+            'Field inbox and HITL review of a voice note, with the cached AI trace and proposed progress change',
+            'Bandeja de obra y revisión humana de un audio, con la traza de IA en caché y el cambio de avance propuesto',
+          ),
+          width: 2880,
+          height: 1800,
+        },
+      ],
+    },
+  },
   fieldServiceProject,
   {
     id: 'fitness-saas',
     slug: 'fitness-saas-nextjs-rewrite',
     kind: 'client',
     featured: true,
-    order: 2,
+    order: 3,
     title: 'Fitness SaaS: Next.js Rewrite & React Native App',
     description: text(
       'Top contributor to the Next.js App Router rewrite of a live B2B SaaS for personal-training businesses, plus offline-first work on its React Native app.',
@@ -139,7 +262,7 @@ export const projects: Project[] = [
     slug: 'whatsapp-ai-booking-agent',
     kind: 'product',
     featured: true,
-    order: 3,
+    order: 4,
     title: 'WhatsApp AI Booking Agent',
     description: text(
       'Claude-powered WhatsApp receptionist that books real appointments from a Supabase calendar and is built so it never invents a slot.',
@@ -248,7 +371,7 @@ export const projects: Project[] = [
     slug: 'claude-ops-agent-mcp',
     kind: 'product',
     featured: true,
-    order: 5,
+    order: 6,
     title: 'Claude Ops Agent with Human Approval (MCP)',
     description: text(
       'AI support agent over Telegram that reads the ERP but needs human approval for refunds and cancellations. The same backend is exposed via MCP.',
